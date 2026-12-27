@@ -1,3 +1,8 @@
+// ANDROID MOBILE BACK LOCK
+if (window.Android && typeof window.Android.lockExam === "function") {
+    window.Android.lockExam();
+}
+
 let userAnswers = [];
 let currentQuestion = 0;
 let totalSeconds = 60 * 60;
@@ -1283,7 +1288,19 @@ function showTestFeedbackPage(){
 }
 
 function exitTest(){
-  location.reload();
+  if (!submitted) return;
+
+  if (window.Android && typeof window.Android.unlockExam === "function") {
+    window.Android.unlockExam();
+  }
+
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.replace(
+      "https://pradipsapkota2011-oss.github.io/Miraisen--JFT-Mobile-magarimas-set-pradip/login.html"
+    );
+  }
 }
 
 loadQuestion();
